@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DecisionTwin AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="nav">
+    <div class="brand"><span class="brand-mark">✦</span> DecisionTwin <span class="ai-pill">AI</span></div>
+    <div class="nav-note">Decision support, not fortune telling.</div>
+  </header>
+
+  <main class="shell">
+    <section id="setup" class="hero">
+      <div class="eyebrow">AI DECISION SIMULATOR</div>
+      <h1>See the trade-offs<br><span>before you choose.</span></h1>
+      <p class="hero-copy">DecisionTwin turns a difficult choice into two understandable paths — weighted by what matters to <em>you</em>.</p>
+
+      <div class="panel setup-panel">
+        <label class="label">What are you deciding?</label>
+        <textarea id="decision" placeholder="e.g. Should I take this 3-month software internship?"></textarea>
+
+        <label class="label">Add context <span class="optional">optional</span></label>
+        <input id="context" placeholder="e.g. It is 20 km away and overlaps with one college subject." />
+
+        <div class="priority-head">
+          <div>
+            <label class="label">Your priorities</label>
+            <div class="muted">Move the sliders to tell the AI what matters most.</div>
+          </div>
+          <button class="reset" id="reset">Reset</button>
+        </div>
+
+        <div id="sliders" class="sliders"></div>
+
+        <button id="simulate" class="primary">Simulate my futures <span>→</span></button>
+        <div id="error" class="error"></div>
+      </div>
+
+      <div class="mini-proof">
+        <span>✦</span> AI-generated scenarios
+        <span>•</span> weighted by your priorities
+        <span>•</span> transparent trade-offs
+      </div>
+    </section>
+
+    <section id="results" class="results hidden">
+      <div class="result-top">
+        <button id="back" class="back">← New decision</button>
+        <div class="eyebrow">YOUR DECISION TWIN</div>
+        <h2 id="decisionTitle"></h2>
+        <p class="muted">Two plausible paths. One clearer decision.</p>
+      </div>
+
+      <div class="recommendation panel">
+        <div class="rec-icon">✦</div>
+        <div><div class="eyebrow">AI INSIGHT</div><div id="recommendation" class="rec-text"></div></div>
+      </div>
+
+      <div class="comparison">
+        <article class="path panel">
+          <div class="path-head"><span class="path-tag a">PATH A</span><h3 id="aTitle"></h3></div>
+          <p id="aSummary" class="summary"></p>
+          <div class="section-title">Upside</div>
+          <ul id="aBenefits"></ul>
+          <div class="section-title risk-title">Trade-offs</div>
+          <ul id="aRisks"></ul>
+          <div class="section-title">Impact profile</div>
+          <div id="aScores" class="scores"></div>
+          <div id="aReasoning" class="reasoning"></div>
+        </article>
+
+        <article class="path panel">
+          <div class="path-head"><span class="path-tag b">PATH B</span><h3 id="bTitle"></h3></div>
+          <p id="bSummary" class="summary"></p>
+          <div class="section-title">Upside</div>
+          <ul id="bBenefits"></ul>
+          <div class="section-title risk-title">Trade-offs</div>
+          <ul id="bRisks"></ul>
+          <div class="section-title">Impact profile</div>
+          <div id="bScores" class="scores"></div>
+          <div id="bReasoning" class="reasoning"></div>
+        </article>
+      </div>
+
+      <div class="panel priorities-card">
+        <div>
+          <div class="eyebrow">WHY THE RESULT LOOKS LIKE THIS</div>
+          <h3>Your priorities shaped the comparison.</h3>
+          <p class="muted">The system weighs each scenario against the values you selected rather than giving a generic “pros and cons” list.</p>
+        </div>
+        <div id="priorityChips" class="chips"></div>
+      </div>
+
+      <div class="caveat">⚠ <span id="caveat"></span></div>
+    </section>
+  </main>
+
+  <footer>DecisionTwin AI · Built for Frontend Development using AI 2026</footer>
+  <script src="app.js"></script>
+</body>
+</html>
